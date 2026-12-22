@@ -1,0 +1,41 @@
+name: Render Video
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "index.html"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get our files
+        uses: actions/checkout@v4
+
+      - name: Install Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
+      - name: Create HyperFrames project
+        env:
+          HYPERFRAMES_SKIP_SKILLS: "1"
+        run: |
+          npx -y hyperframes init video --resolution portrait --non-interactive
+          cp index.html video/index.html
+
+      - name: Render MP4
+        working-directory: video
+        run: npx -y hyperframes render -o ../ai-fact-1.mp4
+
+      - name: Save MP4 for download
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-fact-1-video
+          path: ai-fact-1.mp4
