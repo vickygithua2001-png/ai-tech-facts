@@ -1,0 +1,65 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:#070b16; color:white; }
+  #root { position:relative; width:1080px; height:1920px; background:radial-gradient(circle at 50% 25%, #173a7a, #070b16 65%); }
+  .clip { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:90px; }
+  .small { font-size:46px; letter-spacing:8px; color:#57c8ff; font-weight:bold; margin-bottom:50px; }
+  .big { font-size:112px; line-height:1.08; font-weight:900; }
+  .accent { color:#ffd84d; }
+  .sub { font-size:54px; line-height:1.35; color:#d7e6ff; margin-top:55px; }
+  .eye { font-size:230px; margin-bottom:40px; }
+  .pixels { display:grid; grid-template-columns:repeat(6, 90px); gap:16px; margin:55px 0; }
+  .pixels div { width:90px; height:90px; border-radius:18px; background:#57c8ff; }
+  .pixels div:nth-child(2n) { background:#ffd84d; }
+  .pixels div:nth-child(3n) { background:#ff5c8a; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="ai-fact-1" data-duration="12" data-width="1080" data-height="1920">
+
+  <section class="clip" data-start="0" data-duration="4">
+    <div class="inner" id="scene1">
+      <div class="small">AI TECH FACT</div>
+      <div class="eye">👁️</div>
+      <div class="big">AI can read a photo...</div>
+    </div>
+  </section>
+
+  <section class="clip" data-start="4" data-duration="4">
+    <div class="inner" id="scene2">
+      <div class="big">But it does <span class="accent">not see</span> like you.</div>
+      <div class="pixels">
+        <div></div><div></div><div></div><div></div><div></div><div></div>
+        <div></div><div></div><div></div><div></div><div></div><div></div>
+      </div>
+      <div class="sub">It sees numbers: colours, edges and patterns.</div>
+    </div>
+  </section>
+
+  <section class="clip" data-start="8" data-duration="4">
+    <div class="inner" id="scene3">
+      <div class="small">THAT IS WHY</div>
+      <div class="big">AI can confuse a <span class="accent">cat</span> with a <span class="accent">dog</span>.</div>
+      <div class="sub">Follow for one AI fact every day.</div>
+    </div>
+  </section>
+
+</div>
+<script>
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  tl.from("#scene1", { y:120, opacity:0, scale:0.92, duration:0.8, ease:"power3.out" }, 0.2);
+  tl.to("#scene1", { scale:1.05, duration:3.2, ease:"none" }, 1);
+  tl.from("#scene2", { y:120, opacity:0, duration:0.8, ease:"power3.out" }, 4.2);
+  tl.from(".pixels div", { scale:0, rotation:20, stagger:0.06, duration:0.45, ease:"back.out(2)" }, 5);
+  tl.from("#scene3", { y:120, opacity:0, duration:0.8, ease:"power3.out" }, 8.2);
+  tl.to("#scene3", { scale:1.04, duration:3, ease:"none" }, 9);
+  window.__timelines["ai-fact-1"] = tl;
+</script>
+</body>
+</html>
